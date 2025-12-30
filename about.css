@@ -1,0 +1,397 @@
+/* About Page Specific Styles */
+
+.about-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.info-card {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(10, 10, 10, 0.9));
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+    transition: left 0.8s ease;
+}
+
+.info-card:hover::before {
+    left: 100%;
+}
+
+.info-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 10px 30px rgba(0, 255, 65, 0.2);
+}
+
+.info-card h2 {
+    color: var(--color-primary);
+    margin-bottom: 2rem;
+    font-size: 1.9rem;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.2rem;
+    background-color: rgba(10, 10, 10, 0.6);
+    border-radius: 8px;
+    border-left: 4px solid var(--color-primary);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: itemSlideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
+}
+
+.info-item:nth-child(1) { animation-delay: 0.1s; }
+.info-item:nth-child(2) { animation-delay: 0.15s; }
+.info-item:nth-child(3) { animation-delay: 0.2s; }
+.info-item:nth-child(4) { animation-delay: 0.25s; }
+.info-item:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes itemSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.info-item:hover {
+    transform: translateX(15px) scale(1.02);
+    border-left-width: 6px;
+    box-shadow: 0 5px 20px rgba(0, 255, 65, 0.2);
+}
+
+.info-item strong {
+    color: var(--color-primary);
+    font-size: 0.95rem;
+}
+
+.education-section h2 {
+    color: var(--color-primary);
+    margin-bottom: 2.5rem;
+    font-size: 1.9rem;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.timeline {
+    position: relative;
+    padding-left: 2.5rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, 
+        var(--color-primary), 
+        var(--color-primary-dark),
+        var(--color-primary));
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    animation: timelineGlow 3s ease-in-out infinite;
+}
+
+@keyframes timelineGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 65, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(0, 255, 65, 0.8); }
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 2.5rem;
+    animation: timelineSlide 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.2s; }
+.timeline-item:nth-child(2) { animation-delay: 0.4s; }
+.timeline-item:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes timelineSlide {
+    from {
+        opacity: 0;
+        transform: translateX(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -2.6rem;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-primary), var(--color-primary-dark));
+    border: 4px solid var(--color-bg);
+    box-shadow: 
+        0 0 20px rgba(0, 255, 65, 0.6),
+        0 0 40px rgba(0, 255, 65, 0.3);
+    animation: markerPulse 2.5s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes markerPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 0 20px rgba(0, 255, 65, 0.6),
+            0 0 40px rgba(0, 255, 65, 0.3);
+    }
+    50% {
+        transform: scale(1.2);
+        box-shadow: 
+            0 0 30px rgba(0, 255, 65, 0.9),
+            0 0 60px rgba(0, 255, 65, 0.5);
+    }
+}
+
+.timeline-content {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(10, 10, 10, 0.9));
+    padding: 1.8rem;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--color-border);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.timeline-content:hover::before {
+    left: 100%;
+}
+
+.timeline-content:hover {
+    border-color: var(--color-primary);
+    transform: translateX(12px) scale(1.02);
+    box-shadow: 
+        0 10px 30px rgba(0, 255, 65, 0.2),
+        0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+.timeline-content h3 {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+    margin-bottom: 0.6rem;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.timeline-content h4 {
+    color: var(--color-text);
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+}
+
+.timeline-content p {
+    color: var(--color-text-dim);
+    margin: 0.4rem 0;
+}
+
+.timeline-content .highlight {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .info-card {
+        padding: 2rem;
+    }
+
+    .info-card h2,
+    .education-section h2 {
+        font-size: 1.7rem;
+    }
+
+    .timeline-content {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-info {
+        gap: 2rem;
+    }
+
+    .info-card {
+        padding: 1.5rem;
+    }
+
+    .info-card h2,
+    .education-section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+        padding: 1rem;
+    }
+
+    .info-item:hover {
+        transform: translateX(8px) scale(1.01);
+    }
+
+    .timeline {
+        padding-left: 2rem;
+    }
+
+    .timeline-item {
+        padding-left: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .timeline-marker {
+        left: -2.3rem;
+        width: 20px;
+        height: 20px;
+    }
+
+    .timeline-content {
+        padding: 1.3rem;
+    }
+
+    .timeline-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .timeline-content h4 {
+        font-size: 1rem;
+    }
+
+    .timeline-content:hover {
+        transform: translateX(8px) scale(1.01);
+    }
+}
+
+@media (max-width: 480px) {
+    .about-info {
+        gap: 1.5rem;
+    }
+
+    .info-card {
+        padding: 1.2rem;
+    }
+
+    .info-card h2,
+    .education-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .info-item {
+        padding: 0.8rem;
+        border-left-width: 3px;
+    }
+
+    .info-item strong {
+        font-size: 0.9rem;
+    }
+
+    .info-item:hover {
+        transform: translateX(5px) scale(1);
+        border-left-width: 4px;
+    }
+
+    .timeline {
+        padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+        width: 3px;
+    }
+
+    .timeline-item {
+        padding-left: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .timeline-marker {
+        left: -2rem;
+        width: 16px;
+        height: 16px;
+        border-width: 3px;
+    }
+
+    .timeline-content {
+        padding: 1rem;
+    }
+
+    .timeline-content h3 {
+        font-size: 1.1rem;
+    }
+
+    .timeline-content h4 {
+        font-size: 0.95rem;
+    }
+
+    .timeline-content p {
+        font-size: 0.9rem;
+    }
+
+    .timeline-content:hover {
+        transform: translateX(5px) scale(1);
+    }
+}
+
+@media (max-width: 360px) {
+    .info-card {
+        padding: 1rem;
+    }
+
+    .info-card h2,
+    .education-section h2 {
+        font-size: 1.2rem;
+    }
+
+    .info-item {
+        padding: 0.7rem;
+    }
+
+    .timeline-content {
+        padding: 0.8rem;
+    }
+
+    .timeline-content h3 {
+        font-size: 1rem;
+    }
+}
